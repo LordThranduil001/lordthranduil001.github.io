@@ -570,8 +570,10 @@
             <div class="contact-info">
                 <p>Questions about events, club rules, or routes? Give us a call or drop by our base point for some warm tea and motorcycling banter.</p>
                 <div class="contact-item"><span>📍</span> Kolkata, West Bengal, India</div>
-                <div class="contact-item"><span>✉️</span> info@ghumakkadco.com</div>
+                <div class="contact-item"><span>✉️</span> ghumakkadco@yahoo.com</div>
                 <div class="contact-item"><span>📞</span> +91 98765 43210</div>
+                <div class="contact-item"><span>💬</span> <a href="#" style="color: var(--text-light); text-decoration: none;">WhatsApp Group</a></div>
+                <div class="contact-item"><span>📸</span> <a href="https://www.instagram.com/ghumakkad_co/" target="_blank" style="color: var(--text-light); text-decoration: none;">Instagram - @ghumakkad_co</a></div>
             </div>
             <div style="flex: 1;">
                 <h3 style="margin-bottom: 20px; font-family: var(--font-heading); color: var(--accent-gold); font-size: 1.6rem;">Send a Quick Message</h3>
@@ -604,6 +606,34 @@
                 hamburgerBtn.classList.remove('active');
                 navMenuList.classList.remove('active');
             });
+        });
+
+        // Auto-scroll for Past Adventures
+        const pastRidesContainer = document.querySelector('.past-rides-container');
+        let autoScrollInterval = setInterval(() => {
+            if (pastRidesContainer) {
+                if (pastRidesContainer.scrollLeft + pastRidesContainer.clientWidth >= pastRidesContainer.scrollWidth) {
+                    pastRidesContainer.scrollTo({ left: 0, behavior: 'smooth' });
+                } else {
+                    pastRidesContainer.scrollBy({ left: 320, behavior: 'smooth' });
+                }
+            }
+        }, 3000);
+
+        pastRidesContainer.addEventListener('mouseenter', () => {
+            clearInterval(autoScrollInterval);
+        });
+
+        pastRidesContainer.addEventListener('mouseleave', () => {
+            autoScrollInterval = setInterval(() => {
+                if (pastRidesContainer) {
+                    if (pastRidesContainer.scrollLeft + pastRidesContainer.clientWidth >= pastRidesContainer.scrollWidth) {
+                        pastRidesContainer.scrollTo({ left: 0, behavior: 'smooth' });
+                    } else {
+                        pastRidesContainer.scrollBy({ left: 320, behavior: 'smooth' });
+                    }
+                }
+            }, 3000);
         });
     </script>
 
