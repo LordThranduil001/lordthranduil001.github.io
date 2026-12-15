@@ -198,6 +198,19 @@
             gap: 30px;
         }
 
+        /* Past Rides Scrollable */
+        .past-rides-container {
+            overflow-x: auto;
+            display: flex;
+            gap: 20px;
+            padding-bottom: 20px;
+            scrollbar-width: thin;
+            scrollbar-color: var(--accent-gold) var(--bg-card);
+        }
+        .past-rides-container::-webkit-scrollbar { height: 8px; }
+        .past-rides-container::-webkit-scrollbar-thumb { background: var(--accent-gold); border-radius: 4px; }
+        .past-rides-container .card { min-width: 320px; }
+
         .card {
             background-color: var(--bg-card);
             border-radius: 8px;
@@ -413,44 +426,53 @@
     <!-- Past Rides -->
     <section id="past-rides">
         <h2 class="section-title">Past Adventures</h2>
-        <div class="grid">
+        <div class="past-rides-container">
             <div class="card">
-                <div class="card-img">
-                    <img src="https://images.pexels.com/photos/12244975/pexels-photo-12244975.jpeg?auto=compress&cs=tinysrgb&w=800"
-                         onerror="this.onerror=null;this.style.display='none'"
-                         alt="Royal Enfield Interceptor Cruiser Style Tour">
-                    <span class="card-badge">Completed</span>
-                </div>
+                <div class="card-img"><img src="https://images.pexels.com/photos/29861331/pexels-photo-29861331.jpeg?auto=compress&cs=tinysrgb&w=800" onerror="this.onerror=null;this.style.display='none'" alt="Himalayan"></div>
                 <div class="card-body">
-                    <h3 class="card-title">The Purulia Highlands</h3>
-                    <div class="card-details">Winter 2023 | 600 KM</div>
-                    <p>Cruising past the red-soil horizons with a quiet pitstop at the scenic hills of Baranti. An unforgettable weekend with over 20 riders.</p>
+                    <h3 class="card-title">Bibhutibhushan Sanctuary</h3>
+                    <div class="card-details">May 2026</div>
+                    <p>A lush green escape into the heart of Parmadan's forest reserve.</p>
                 </div>
             </div>
             <div class="card">
-                <div class="card-img">
-                    <img src="https://images.unsplash.com/photo-1615887023516-9b6bcd559e87?auto=format&fit=crop&q=80&w=800"
-                         onerror="this.onerror=null;this.style.display='none'"
-                         alt="Adventure touring bike on seaside trail">
-                    <span class="card-badge">Completed</span>
-                </div>
+                <div class="card-img"><img src="https://images.pexels.com/photos/38179211/pexels-photo-38179211.jpeg?auto=compress&cs=tinysrgb&w=800" onerror="this.onerror=null;this.style.display='none'" alt="Classic 350"></div>
                 <div class="card-body">
-                    <h3 class="card-title">East Coast Mandarmani Run</h3>
-                    <div class="card-details">Monsoon 2024 | 350 KM</div>
-                    <p>Navigating monsoon squalls and coastal curves to reach the sandy beaches of Bengal's eastern coast.</p>
+                    <h3 class="card-title">Taki Sunrise Ride</h3>
+                    <div class="card-details">June 2026</div>
+                    <p>An early morning breakfast ride chasing the sunrise over the Ichamati.</p>
                 </div>
             </div>
             <div class="card">
-                <div class="card-img">
-                    <img src="https://images.pexels.com/photos/29861331/pexels-photo-29861331.jpeg?auto=compress&cs=tinysrgb&w=800"
-                         onerror="this.onerror=null;this.style.display='none'"
-                         alt="Royal Enfield Himalayan on high-altitude adventure">
-                    <span class="card-badge">Completed</span>
-                </div>
+                <div class="card-img"><img src="https://images.pexels.com/photos/29861331/pexels-photo-29861331.jpeg?auto=compress&cs=tinysrgb&w=800" onerror="this.onerror=null;this.style.display='none'" alt="V-Strom"></div>
                 <div class="card-body">
-                    <h3 class="card-title">Sikkim Border Expedition</h3>
-                    <div class="card-details">Spring 2024 | 1400 KM</div>
-                    <p>A testing high-altitude journey to the Silk Route and beyond, proving the durability and discipline of the Ghumakkads.</p>
+                    <h3 class="card-title">Pathra Village</h3>
+                    <div class="card-details">July 2026</div>
+                    <p>Exploring the historic terracotta temples and rustic charm of Pathra.</p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-img"><img src="https://images.pexels.com/photos/35888623/pexels-photo-35888623.jpeg?auto=compress&cs=tinysrgb&w=800" onerror="this.onerror=null;this.style.display='none'" alt="ADV 390"></div>
+                <div class="card-body">
+                    <h3 class="card-title">Independence Day Ride</h3>
+                    <div class="card-details">August 2026</div>
+                    <p>A patriotic highway breakfast run celebrating freedom on two wheels.</p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-img"><img src="https://images.pexels.com/photos/12244975/pexels-photo-12244975.jpeg?auto=compress&cs=tinysrgb&w=800" onerror="this.onerror=null;this.style.display='none'" alt="Interceptor"></div>
+                <div class="card-body">
+                    <h3 class="card-title">Vizag Expedition</h3>
+                    <div class="card-details">Oct 19-25, 2026</div>
+                    <p>A grueling 18-hour overnight journey from Kolkata to the coast of Vizag.</p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-img"><img src="https://images.pexels.com/photos/31472829/pexels-photo-31472829.jpeg?auto=compress&cs=tinysrgb&w=800" onerror="this.onerror=null;this.style.display='none'" alt="ISKCON Mayapur"></div>
+                <div class="card-body">
+                    <h3 class="card-title">Mayapur ISKCON Ride</h3>
+                    <div class="card-details">November 2026</div>
+                    <p>A serene Sunday spiritual retreat to the heart of Mayapur.</p>
                 </div>
             </div>
         </div>
@@ -465,26 +487,26 @@
                     <div class="card-img">
                         <img src="https://images.pexels.com/photos/38179211/pexels-photo-38179211.jpeg?auto=compress&cs=tinysrgb&w=800"
                              onerror="this.onerror=null;this.style.display='none'"
-                             alt="Suzuki V-Strom 250 in rainy weather conditions">
+                             alt="Heritage Ride">
                         <span class="card-badge" style="background-color: #28a745; color: #fff;">Open</span>
                     </div>
                     <div class="card-body">
-                        <h3 class="card-title">Ghatshila Forest Run</h3>
-                        <div class="card-details">Next Ride: Dec 15, 2024</div>
-                        <p>A peaceful winter ride through deep woodland canopies and rocky river beds. Ideal for all experience levels.</p>
+                        <h3 class="card-title">Heritage Sunday & Alapon</h3>
+                        <div class="card-details">December 2026</div>
+                        <p>Heritage ride combined with the Alapon meetup event by JajaborBangali.</p>
                     </div>
                 </div>
                 <div class="card">
                     <div class="card-img">
                         <img src="https://images.pexels.com/photos/35888623/pexels-photo-35888623.jpeg?auto=compress&cs=tinysrgb&w=800"
                              onerror="this.onerror=null;this.style.display='none'"
-                             alt="KTM ADV 390 long exposure speed ride screenshot">
+                             alt="Rishop Ride">
                         <span class="card-badge" style="background-color: #ffc107; color: #000;">Pre-Book</span>
                     </div>
                     <div class="card-body">
-                        <h3 class="card-title">Sandakphu Summit Drive</h3>
-                        <div class="card-details">Late Jan 2025</div>
-                        <p>An extreme expedition reserved for off-road tourers ready to face harsh snowy turns and steep gradients.</p>
+                        <h3 class="card-title">Rishop Expedition</h3>
+                        <div class="card-details">Jan 15 - 17, 2027</div>
+                        <p>A winter getaway to Rishop, staying in local homestays for a peaceful retreat.</p>
                     </div>
                 </div>
             </div>
