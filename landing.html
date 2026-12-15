@@ -375,6 +375,15 @@
             .hamburger.active span:nth-child(1) { transform: translateY(9px) rotate(45deg); }
             .hamburger.active span:nth-child(2) { opacity: 0; }
             .hamburger.active span:nth-child(3) { transform: translateY(-9px) rotate(-45deg); }
+            .join-section { padding: 30px 20px; }
+            input, select, textarea { width: 100%; box-sizing: border-box; }
+        }
+
+        @media (max-width: 375px) {
+            .join-section { padding: 20px 12px; }
+            .form-grid { gap: 15px; }
+            input, select, textarea { padding: 10px 12px; font-size: 0.95rem; }
+            .submit-btn { padding: 12px; font-size: 0.9rem; }
         }
     </style>
 </head>
