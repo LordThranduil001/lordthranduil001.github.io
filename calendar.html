@@ -317,57 +317,41 @@
             .hamburger.active span:nth-child(1) { transform: translateY(9px) rotate(45deg); }
             .hamburger.active span:nth-child(2) { opacity: 0; }
             .hamburger.active span:nth-child(3) { transform: translateY(-9px) rotate(-45deg); }
-            .calendar-table thead { display: none; }
-            .calendar-table tbody tr {
-                display: block;
-                padding: 16px;
-                border-bottom: 1px solid rgba(255,255,255,0.05);
-                background-color: var(--bg-card);
-                margin-bottom: 12px;
-                border-radius: 8px;
-                border: 1px solid rgba(255,255,255,0.05);
-            }
+        }
+
+        @media (max-width: 768px) {
+            .calendar-table th,
             .calendar-table td {
-                display: flex;
-                justify-content: space-between;
-                align-items: center;
-                padding: 8px 0;
-                border-bottom: 1px solid rgba(255,255,255,0.03);
+                padding: 10px 8px;
+                font-size: 0.8rem;
             }
-            .calendar-table td:last-child { border-bottom: none; }
-            .calendar-table td::before {
-                content: attr(data-label);
-                font-weight: 600;
-                color: var(--accent-gold);
-                font-size: 0.7rem;
-                text-transform: uppercase;
-                letter-spacing: 0.5px;
-            }
-            .ride-title { font-size: 1rem; }
-            .ride-status { font-size: 0.7rem; padding: 3px 8px; }
-            .ride-date { font-size: 0.85rem; }
-            .ride-days { font-size: 0.8rem; }
-            .ride-duration { font-size: 0.85rem; }
-            .ride-location { font-size: 0.85rem; }
-            .ride-perks { font-size: 0.8rem; }
-            .btn-secondary { padding: 8px 16px; font-size: 0.8rem; }
+            .ride-date { font-size: 0.75rem; }
+            .ride-days { font-size: 0.7rem; }
+            .ride-title { font-size: 0.85rem; }
+            .ride-status { font-size: 0.65rem; padding: 2px 6px; }
+            .ride-duration { font-size: 0.75rem; }
+            .ride-location { font-size: 0.75rem; }
+            .ride-perks { font-size: 0.7rem; }
+            .btn-secondary { padding: 6px 10px; font-size: 0.7rem; }
         }
 
         @media (max-width: 375px) {
             .page-hero { height: 50vh; min-height: 350px; }
             .page-hero-content h1 { font-size: 2rem; }
             .section-title { font-size: 2rem; }
-            .calendar-table tbody tr { padding: 12px; }
-            .calendar-table td { flex-direction: column; align-items: flex-start; gap: 4px; padding: 6px 0; }
-            .calendar-table td::before { margin-bottom: 2px; font-size: 0.65rem; }
-            .ride-title { font-size: 0.95rem; }
-            .ride-status { font-size: 0.65rem; padding: 2px 6px; }
-            .ride-date { font-size: 0.8rem; }
-            .ride-days { font-size: 0.75rem; }
-            .ride-duration { font-size: 0.8rem; }
-            .ride-location { font-size: 0.8rem; }
-            .ride-perks { font-size: 0.75rem; }
-            .btn-secondary { padding: 10px 16px; font-size: 0.8rem; width: 100%; text-align: center; margin-top: 8px; }
+            .calendar-table th,
+            .calendar-table td {
+                padding: 6px 4px;
+                font-size: 0.7rem;
+            }
+            .ride-date { font-size: 0.65rem; }
+            .ride-days { font-size: 0.6rem; }
+            .ride-title { font-size: 0.75rem; }
+            .ride-status { font-size: 0.55rem; padding: 1px 4px; }
+            .ride-duration { font-size: 0.65rem; }
+            .ride-location { font-size: 0.65rem; }
+            .ride-perks { font-size: 0.6rem; }
+            .btn-secondary { padding: 4px 8px; font-size: 0.6rem; }
         }
     </style>
 </head>
