@@ -256,6 +256,11 @@
             font-size: 0.85rem;
         }
 
+        .ride-action-mobile {
+            display: none;
+            margin-top: 8px;
+        }
+
         .btn-secondary {
             display: inline-block;
             background-color: transparent;
@@ -273,6 +278,11 @@
         .btn-secondary:hover {
             background-color: var(--accent-gold);
             color: var(--bg-dark);
+        }
+
+        .section-divider {
+            margin: 80px 0 60px;
+            border-top: 1px solid rgba(255,255,255,0.05);
         }
 
         .calendar-cta {
@@ -346,6 +356,11 @@
             .ride-location { font-size: 0.75rem; }
             .ride-perks { font-size: 0.7rem; }
             .btn-secondary { padding: 6px 10px; font-size: 0.7rem; }
+            /* Hide Action column on mobile */
+            .calendar-table th:last-child,
+            .calendar-table td:last-child { display: none; }
+            /* Show action button inline in Ride cell */
+            .ride-action-mobile { display: inline-block; }
         }
 
         @media (max-width: 375px) {
@@ -419,6 +434,7 @@
                     <td data-label="Ride">
                         <div class="ride-title">Heritage Sunday Ride &amp; Alapon Meetup</div>
                         <span class="ride-status open">Open</span>
+                        <div class="ride-action-mobile"><a href="https://forms.gle/your-google-form-id" target="_blank" class="btn-secondary">Join</a></div>
                     </td>
                     <td data-label="Duration"><span class="ride-duration">Full Day</span></td>
                     <td data-label="Location"><span class="ride-location">📍 Kolkata</span></td>
@@ -431,6 +447,7 @@
                     <td data-label="Ride">
                         <div class="ride-title">Rishop Expedition</div>
                         <span class="ride-status prebook">Pre-Book</span>
+                        <div class="ride-action-mobile"><a href="https://forms.gle/your-google-form-id" target="_blank" class="btn-secondary">Pre-Book</a></div>
                     </td>
                     <td data-label="Duration"><span class="ride-duration">3D / 2N</span></td>
                     <td data-label="Location"><span class="ride-location">📍 Rishop, West Bengal</span></td>
@@ -445,6 +462,103 @@
             <h2>Want to Ride With Us?</h2>
             <p>Pick a ride from the calendar above and click the <strong>Join</strong> or <strong>Pre-Book</strong> button to fill out our Google Form with details like cost, food options, and itinerary (stay details shared privately). Our crew will reach out with all the details — routes, gear checklist, and orientation call.</p>
             <a href="https://forms.gle/your-google-form-id" target="_blank" class="btn-primary">Join Ghumakkad co.</a>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- Past Rides -->
+    <section id="past-rides">
+        <h2 class="section-title">Past Rides</h2>
+        
+        <div class="table-wrapper">
+            <table class="calendar-table">
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Days</th>
+                    <th>Ride</th>
+                    <th>Duration</th>
+                    <th>Location</th>
+                    <th>Perks</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td data-label="Date"><span class="ride-date">Nov 2026</span><br><span class="ride-days">Sunday</span></td>
+                    <td data-label="Days"><span class="ride-days">1 Day</span></td>
+                    <td data-label="Ride">
+                        <div class="ride-title">Mayapur ISKCON Ride</div>
+                        <span class="ride-status completed">Completed</span>
+                    </td>
+                    <td data-label="Duration"><span class="ride-duration">Full Day</span></td>
+                    <td data-label="Location"><span class="ride-location">📍 Mayapur</span></td>
+                    <td data-label="Perks"><span class="ride-perks">Spiritual retreat</span></td>
+                    <td data-label="Status">Done</td>
+                </tr>
+                <tr>
+                    <td data-label="Date"><span class="ride-date">Oct 19–25, 2026</span><br><span class="ride-days">Mon–Sun</span></td>
+                    <td data-label="Days"><span class="ride-days">7 Days</span></td>
+                    <td data-label="Ride">
+                        <div class="ride-title">Vizag Expedition</div>
+                        <span class="ride-status completed">Completed</span>
+                    </td>
+                    <td data-label="Duration"><span class="ride-duration">7D / 6N</span></td>
+                    <td data-label="Location"><span class="ride-location">📍 Visakhapatnam</span></td>
+                    <td data-label="Perks"><span class="ride-perks">Coastal highways</span></td>
+                    <td data-label="Status">Done</td>
+                </tr>
+                <tr>
+                    <td data-label="Date"><span class="ride-date">Aug 2026</span><br><span class="ride-days">Sunday</span></td>
+                    <td data-label="Days"><span class="ride-days">1 Day</span></td>
+                    <td data-label="Ride">
+                        <div class="ride-title">Independence Day Ride</div>
+                        <span class="ride-status completed">Completed</span>
+                    </td>
+                    <td data-label="Duration"><span class="ride-duration">Full Day</span></td>
+                    <td data-label="Location"><span class="ride-location">📍 Highway</span></td>
+                    <td data-label="Perks"><span class="ride-perks">Breakfast ride</span></td>
+                    <td data-label="Status">Done</td>
+                </tr>
+                <tr>
+                    <td data-label="Date"><span class="ride-date">Jul 2026</span><br><span class="ride-days">Weekend</span></td>
+                    <td data-label="Days"><span class="ride-days">2 Days</span></td>
+                    <td data-label="Ride">
+                        <div class="ride-title">Pathra Village</div>
+                        <span class="ride-status completed">Completed</span>
+                    </td>
+                    <td data-label="Duration"><span class="ride-duration">2D / 1N</span></td>
+                    <td data-label="Location"><span class="ride-location">📍 Pathra</span></td>
+                    <td data-label="Perks"><span class="ride-perks">Terracotta temples</span></td>
+                    <td data-label="Status">Done</td>
+                </tr>
+                <tr>
+                    <td data-label="Date"><span class="ride-date">Jun 2026</span><br><span class="ride-days">Sunday</span></td>
+                    <td data-label="Days"><span class="ride-days">1 Day</span></td>
+                    <td data-label="Ride">
+                        <div class="ride-title">Taki Sunrise Ride</div>
+                        <span class="ride-status completed">Completed</span>
+                    </td>
+                    <td data-label="Duration"><span class="ride-duration">Morning</span></td>
+                    <td data-label="Location"><span class="ride-location">📍 Taki</span></td>
+                    <td data-label="Perks"><span class="ride-perks">Sunrise breakfast</span></td>
+                    <td data-label="Status">Done</td>
+                </tr>
+                <tr>
+                    <td data-label="Date"><span class="ride-date">May 2026</span><br><span class="ride-days">Weekend</span></td>
+                    <td data-label="Days"><span class="ride-days">2 Days</span></td>
+                    <td data-label="Ride">
+                        <div class="ride-title">Bibhutibhushan Sanctuary</div>
+                        <span class="ride-status completed">Completed</span>
+                    </td>
+                    <td data-label="Duration"><span class="ride-duration">2D / 1N</span></td>
+                    <td data-label="Location"><span class="ride-location">📍 Parmadan</span></td>
+                    <td data-label="Perks"><span class="ride-perks">Wildlife sanctuary</span></td>
+                    <td data-label="Status">Done</td>
+                </tr>
+            </tbody>
+        </table>
         </div>
     </section>
 
