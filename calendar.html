@@ -256,11 +256,6 @@
             font-size: 0.85rem;
         }
 
-        .ride-action-mobile {
-            display: none;
-            margin-top: 8px;
-        }
-
         .btn-secondary {
             display: inline-block;
             background-color: transparent;
@@ -417,7 +412,7 @@
         <h2 class="section-title">Upcoming Rides</h2>
         
         <div class="table-wrapper">
-            <table class="calendar-table">
+            <table class="calendar-table" id="upcoming-table">
             <thead>
                 <tr>
                     <th class="col-date">Date</th>
@@ -431,8 +426,8 @@
                 </tr>
             </thead>
             <tbody>
-                <tr>
-                    <td data-label="Date"><span class="ride-date">Dec 2026</span><br><span class="ride-days">Sunday</span></td>
+                <tr data-date="2026-12-20">
+                    <td data-label="Date"><span class="ride-date">20 Dec 2026</span><br><span class="ride-days">Sunday</span></td>
                     <td data-label="Days"><span class="ride-days">1 Day</span></td>
                     <td data-label="Ride">
                         <div class="ride-title">Heritage Sunday Ride &amp; Alapon Meetup</div>
@@ -444,7 +439,7 @@
                     <td data-label="Perks"><span class="ride-perks">Alapon Event by JajaborBangali</span></td>
                     <td data-label="Action" class="col-action col-action-desktop"><a href="https://forms.gle/your-google-form-id" target="_blank" class="btn-secondary">Join</a></td>
                 </tr>
-                <tr>
+                <tr data-date="2027-01-15">
                     <td data-label="Date"><span class="ride-date">Jan 15–17, 2027</span><br><span class="ride-days">Fri–Sun</span></td>
                     <td data-label="Days"><span class="ride-days">3 Days</span></td>
                     <td data-label="Ride">
@@ -475,7 +470,7 @@
         <h2 class="section-title">Past Rides</h2>
         
         <div class="table-wrapper">
-            <table class="calendar-table">
+            <table class="calendar-table" id="past-table">
             <thead>
                 <tr>
                     <th class="col-date">Date</th>
@@ -489,7 +484,7 @@
                 </tr>
             </thead>
             <tbody>
-                <tr>
+                <tr data-date="2026-05-15">
                     <td data-label="Date"><span class="ride-date">May 2026</span><br><span class="ride-days">Weekend</span></td>
                     <td data-label="Days"><span class="ride-days">2 Days</span></td>
                     <td data-label="Ride">
@@ -502,7 +497,7 @@
                     <td data-label="Perks"><span class="ride-perks">Wildlife sanctuary</span></td>
                     <td data-label="Action" class="col-action col-action-desktop"><span class="ride-status completed">Done</span></td>
                 </tr>
-                <tr>
+                <tr data-date="2026-06-15">
                     <td data-label="Date"><span class="ride-date">Jun 2026</span><br><span class="ride-days">Sunday</span></td>
                     <td data-label="Days"><span class="ride-days">1 Day</span></td>
                     <td data-label="Ride">
@@ -515,7 +510,7 @@
                     <td data-label="Perks"><span class="ride-perks">Sunrise breakfast</span></td>
                     <td data-label="Action" class="col-action col-action-desktop"><span class="ride-status completed">Done</span></td>
                 </tr>
-                <tr>
+                <tr data-date="2026-07-15">
                     <td data-label="Date"><span class="ride-date">Jul 2026</span><br><span class="ride-days">Weekend</span></td>
                     <td data-label="Days"><span class="ride-days">2 Days</span></td>
                     <td data-label="Ride">
@@ -528,7 +523,7 @@
                     <td data-label="Perks"><span class="ride-perks">Terracotta temples</span></td>
                     <td data-label="Action" class="col-action col-action-desktop"><span class="ride-status completed">Done</span></td>
                 </tr>
-                <tr>
+                <tr data-date="2026-08-15">
                     <td data-label="Date"><span class="ride-date">Aug 2026</span><br><span class="ride-days">Sunday</span></td>
                     <td data-label="Days"><span class="ride-days">1 Day</span></td>
                     <td data-label="Ride">
@@ -541,7 +536,7 @@
                     <td data-label="Perks"><span class="ride-perks">Breakfast ride</span></td>
                     <td data-label="Action" class="col-action col-action-desktop"><span class="ride-status completed">Done</span></td>
                 </tr>
-                <tr>
+                <tr data-date="2026-10-19">
                     <td data-label="Date"><span class="ride-date">Oct 19–25, 2026</span><br><span class="ride-days">Mon–Sun</span></td>
                     <td data-label="Days"><span class="ride-days">7 Days</span></td>
                     <td data-label="Ride">
@@ -554,7 +549,7 @@
                     <td data-label="Perks"><span class="ride-perks">Coastal highways</span></td>
                     <td data-label="Action" class="col-action col-action-desktop"><span class="ride-status completed">Done</span></td>
                 </tr>
-                <tr>
+                <tr data-date="2026-11-15">
                     <td data-label="Date"><span class="ride-date">Nov 2026</span><br><span class="ride-days">Sunday</span></td>
                     <td data-label="Days"><span class="ride-days">1 Day</span></td>
                     <td data-label="Ride">
@@ -592,6 +587,66 @@
                 navMenuList.classList.remove('active');
             });
         });
+
+        // Automatic date-based ride categorization
+        (function() {
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+
+            const upcomingTable = document.getElementById('upcoming-table');
+            const pastTable = document.getElementById('past-table');
+            const upcomingTbody = upcomingTable.querySelector('tbody');
+            const pastTbody = pastTable.querySelector('tbody');
+
+            // Collect all rows from both tables
+            const allRows = [];
+            upcomingTbody.querySelectorAll('tr[data-date]').forEach(row => {
+                allRows.push({ row: row.cloneNode(true), table: 'upcoming' });
+            });
+            pastTbody.querySelectorAll('tr[data-date]').forEach(row => {
+                allRows.push({ row: row.cloneNode(true), table: 'past' });
+            });
+
+            // Clear both tables
+            upcomingTbody.innerHTML = '';
+            pastTbody.innerHTML = '';
+
+            // Sort and distribute based on date
+            allRows.forEach(({ row }) => {
+                const dateStr = row.getAttribute('data-date');
+                const rideDate = new Date(dateStr + 'T00:00:00');
+                
+                // Create action cell content based on table type
+                const actionMobile = row.querySelector('.col-action-mobile');
+                const actionDesktop = row.querySelector('.col-action-desktop');
+                
+                if (rideDate < today) {
+                    // Past ride
+                    row.querySelector('.ride-status').className = 'ride-status completed';
+                    row.querySelector('.ride-status').textContent = 'Completed';
+                    
+                    // Update action cells to show "Done"
+                    if (actionMobile) actionMobile.innerHTML = '<span class="ride-status completed">Done</span>';
+                    if (actionDesktop) actionDesktop.innerHTML = '<span class="ride-status completed">Done</span>';
+                    
+                    pastTbody.appendChild(row);
+                } else {
+                    // Upcoming ride
+                    pastTbody.appendChild(row);
+                }
+            });
+
+            // Check if tables are empty and show/hide sections
+            const upcomingSection = document.getElementById('calendar');
+            const pastSection = document.getElementById('past-rides');
+            
+            if (upcomingTbody.children.length === 0) {
+                upcomingSection.style.display = 'none';
+            }
+            if (pastTbody.children.length === 0) {
+                pastSection.style.display = 'none';
+            }
+        })();
     </script>
 
 </body>
