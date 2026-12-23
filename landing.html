@@ -250,7 +250,7 @@
         border-color: var(--accent-gold);
       }
       .card-img {
-        height: 300px;
+        height: 280px;
         overflow: hidden;
         position: relative;
       }
@@ -258,6 +258,14 @@
         width: 100%;
         height: 100%;
         object-fit: cover;
+      }
+      .card.bibhutibhushan .card-img img {
+        object-position: center 20%;
+      }
+      /* Specific adjustment for Bibhutibhushan card to show more of the image */
+      .card-bibhutibhushan .card-img img {
+        object-fit: cover;
+        object-position: center 80%;
       }
       .card-badge {
         position: absolute;
@@ -539,7 +547,7 @@
     <section id="past-rides">
       <h2 class="section-title">Past Adventures</h2>
       <div class="past-rides-container">
-        <div class="card">
+        <div class="card card-bibhutibhushan">
           <div class="card-img">
             <img
               src="images/bibhutibhushan1.jpg"
