@@ -1,653 +1,892 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Ghumakkad co. | Ride Calendar</title>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&family=Playfair+Display:ital,wght@0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            scroll-behavior: smooth;
-        }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        scroll-behavior: smooth;
+      }
 
-        :root {
-            --bg-dark: #121212;
-            --bg-card: #1c1c1e;
-            --accent-gold: #e5a93b;
-            --accent-hover: #fcd275;
-            --text-light: #f5f5f7;
-            --text-muted: #a1a1a6;
-            --font-heading: 'Playfair Display', serif;
-            --font-body: 'Montserrat', sans-serif;
-        }
+      :root {
+        --bg-dark: #121212;
+        --bg-card: #1c1c1e;
+        --accent-gold: #e5a93b;
+        --accent-hover: #fcd275;
+        --text-light: #f5f5f7;
+        --text-muted: #a1a1a6;
+        --font-heading: "Playfair Display", serif;
+        --font-body: "Montserrat", sans-serif;
+      }
 
-        body {
-            font-family: var(--font-body);
-            background-color: var(--bg-dark);
-            color: var(--text-light);
-            line-height: 1.6;
-        }
+      body {
+        font-family: var(--font-body);
+        background-color: var(--bg-dark);
+        color: var(--text-light);
+        line-height: 1.6;
+      }
 
-        header {
-            position: fixed;
-            top: 0;
-            width: 100%;
-            background-color: rgba(18, 18, 18, 0.95);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-            z-index: 1000;
-            backdrop-filter: blur(10px);
-        }
+      header {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        background-color: rgba(18, 18, 18, 0.95);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        z-index: 1000;
+        backdrop-filter: blur(10px);
+      }
 
-        .nav-container {
-            max-width: 1200px;
-            margin: 0 auto;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 20px;
-        }
+      .nav-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px;
+      }
 
-        .logo {
-            font-family: var(--font-heading);
-            font-size: 1.8rem;
-            font-weight: 700;
-            color: var(--accent-gold);
-            text-decoration: none;
-            letter-spacing: 1px;
-        }
+      .logo {
+        font-family: var(--font-heading);
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: var(--accent-gold);
+        text-decoration: none;
+        letter-spacing: 1px;
+      }
 
-        .nav-menu {
-            display: flex;
-            list-style: none;
-            gap: 30px;
-            align-items: center;
-        }
+      .nav-menu {
+        display: flex;
+        list-style: none;
+        gap: 30px;
+        align-items: center;
+      }
 
-        .nav-menu a {
-            text-decoration: none;
-            color: var(--text-light);
-            font-weight: 600;
-            font-size: 0.9rem;
-            transition: color 0.3s;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
+      .nav-menu a {
+        text-decoration: none;
+        color: var(--text-light);
+        font-weight: 600;
+        font-size: 0.9rem;
+        transition: color 0.3s;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
 
-        .nav-menu a:hover { color: var(--accent-gold); }
-        .nav-menu a.active { color: var(--accent-gold); }
+      .nav-menu a:hover {
+        color: var(--accent-gold);
+      }
+      .nav-menu a.active {
+        color: var(--accent-gold);
+      }
 
-        .cta-btn {
-            background-color: var(--accent-gold);
-            color: var(--bg-dark) !important;
-            padding: 10px 20px;
-            border-radius: 4px;
-            transition: background 0.3s !important;
-        }
-        .cta-btn:hover { background-color: var(--accent-hover); }
+      .cta-btn {
+        background-color: var(--accent-gold);
+        color: var(--bg-dark) !important;
+        padding: 10px 20px;
+        border-radius: 4px;
+        transition: background 0.3s !important;
+      }
+      .cta-btn:hover {
+        background-color: var(--accent-hover);
+      }
 
+      .hamburger {
+        display: none;
+        flex-direction: column;
+        cursor: pointer;
+        gap: 6px;
+      }
+      .hamburger span {
+        width: 28px;
+        height: 3px;
+        background-color: var(--text-light);
+        border-radius: 2px;
+        transition: all 0.3s ease;
+      }
+
+      .page-hero {
+        height: 60vh;
+        min-height: 400px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        position: relative;
+        background:
+          linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.85)),
+          url("https://images.pexels.com/photos/12244975/pexels-photo-12244975.jpeg?auto=compress&cs=tinysrgb&w=1920")
+            no-repeat center center/cover;
+        padding: 20px;
+        margin-top: 80px;
+      }
+
+      .page-hero-content {
+        max-width: 800px;
+      }
+
+      .page-hero-content h1 {
+        font-family: var(--font-heading);
+        font-size: 3.5rem;
+        margin-bottom: 15px;
+        color: var(--text-light);
+        letter-spacing: 2px;
+      }
+
+      .page-hero-content p {
+        font-size: 1.2rem;
+        color: var(--text-muted);
+        letter-spacing: 2px;
+        text-transform: uppercase;
+      }
+
+      section {
+        padding: 100px 20px;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .section-title {
+        text-align: center;
+        font-family: var(--font-heading);
+        font-size: 2.8rem;
+        margin-bottom: 50px;
+        color: var(--accent-gold);
+      }
+
+      .calendar-table {
+        width: 100%;
+        border-collapse: collapse;
+        background-color: var(--bg-card);
+        border-radius: 12px;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.05);
+      }
+
+      .table-wrapper {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      .table-wrapper::-webkit-scrollbar {
+        height: 6px;
+      }
+      .table-wrapper::-webkit-scrollbar-thumb {
+        background: var(--accent-gold);
+        border-radius: 3px;
+      }
+
+      .calendar-table thead {
+        background-color: rgba(229, 169, 59, 0.1);
+      }
+
+      .calendar-table th {
+        padding: 20px 15px;
+        text-align: left;
+        font-weight: 600;
+        color: var(--accent-gold);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        font-size: 0.85rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      }
+
+      .calendar-table td {
+        padding: 20px 15px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+        vertical-align: middle;
+      }
+
+      .calendar-table tbody tr:last-child td {
+        border-bottom: none;
+      }
+
+      .calendar-table tbody tr:hover {
+        background-color: rgba(229, 169, 59, 0.03);
+      }
+
+      .ride-date {
+        font-weight: 700;
+        color: var(--accent-gold);
+        font-size: 0.95rem;
+        white-space: nowrap;
+      }
+
+      .ride-days {
+        color: var(--text-muted);
+        font-size: 0.9rem;
+      }
+
+      .ride-title {
+        font-weight: 700;
+        color: var(--text-light);
+        font-size: 1.1rem;
+        margin-bottom: 5px;
+      }
+
+      .ride-status {
+        display: inline-block;
+        padding: 4px 10px;
+        border-radius: 4px;
+        font-size: 0.75rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      .ride-status.open {
+        background-color: rgba(40, 167, 69, 0.2);
+        color: #28a745;
+      }
+
+      .ride-status.prebook {
+        background-color: rgba(255, 193, 7, 0.2);
+        color: #ffc107;
+      }
+
+      .ride-status.completed {
+        background-color: rgba(108, 117, 125, 0.2);
+        color: #6c757d;
+      }
+
+      .ride-duration {
+        color: var(--text-muted);
+        font-size: 0.9rem;
+      }
+
+      .ride-location {
+        color: var(--text-muted);
+        font-size: 0.9rem;
+      }
+
+      .ride-perks {
+        color: var(--text-muted);
+        font-size: 0.85rem;
+      }
+
+      .btn-secondary {
+        display: inline-block;
+        background-color: transparent;
+        color: var(--accent-gold);
+        text-decoration: none;
+        padding: 10px 20px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        border: 1px solid var(--accent-gold);
+        border-radius: 4px;
+        transition:
+          background 0.3s,
+          color 0.3s;
+        font-size: 0.85rem;
+      }
+      .btn-secondary:hover {
+        background-color: var(--accent-gold);
+        color: var(--bg-dark);
+      }
+
+      .section-divider {
+        margin: 20px 0 10px;
+        border-top: 1px solid rgba(255, 255, 255, 0.05);
+      }
+
+      .calendar-cta {
+        text-align: center;
+        margin-top: 60px;
+        padding: 40px;
+        background-color: var(--bg-card);
+        border-radius: 12px;
+        border: 1px solid rgba(255, 255, 255, 0.05);
+      }
+
+      .calendar-cta h2 {
+        font-family: var(--font-heading);
+        font-size: 2rem;
+        margin-bottom: 15px;
+        color: var(--text-light);
+      }
+
+      .calendar-cta p {
+        color: var(--text-muted);
+        margin-bottom: 30px;
+        max-width: 600px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      footer {
+        background-color: #0b0b0c;
+        text-align: center;
+        padding: 40px 20px;
+        border-top: 1px solid rgba(255, 255, 255, 0.05);
+        font-size: 0.9rem;
+        color: var(--text-muted);
+      }
+      footer p span {
+        color: var(--accent-gold);
+      }
+
+      @media (max-width: 900px) {
         .hamburger {
-            display: none;
-            flex-direction: column;
-            cursor: pointer;
-            gap: 6px;
+          display: flex;
         }
-        .hamburger span {
-            width: 28px;
-            height: 3px;
-            background-color: var(--text-light);
-            border-radius: 2px;
-            transition: all 0.3s ease;
+        .nav-menu {
+          position: fixed;
+          top: 80px;
+          left: -100%;
+          flex-direction: column;
+          background-color: var(--bg-dark);
+          width: 100%;
+          height: calc(100vh - 80px);
+          text-align: center;
+          transition: 0.3s;
+          gap: 40px;
+          padding-top: 50px;
+          border-top: 1px solid rgba(255, 255, 255, 0.05);
         }
-
-        .page-hero {
-            height: 60vh;
-            min-height: 400px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            position: relative;
-            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.85)), url('https://images.pexels.com/photos/12244975/pexels-photo-12244975.jpeg?auto=compress&cs=tinysrgb&w=1920') no-repeat center center/cover;
-            padding: 20px;
-            margin-top: 80px;
+        .nav-menu.active {
+          left: 0;
         }
-
-        .page-hero-content { max-width: 800px; }
-
         .page-hero-content h1 {
-            font-family: var(--font-heading);
-            font-size: 3.5rem;
-            margin-bottom: 15px;
-            color: var(--text-light);
-            letter-spacing: 2px;
+          font-size: 2.5rem;
         }
+        .hamburger.active span:nth-child(1) {
+          transform: translateY(9px) rotate(45deg);
+        }
+        .hamburger.active span:nth-child(2) {
+          opacity: 0;
+        }
+        .hamburger.active span:nth-child(3) {
+          transform: translateY(-9px) rotate(-45deg);
+        }
+      }
 
-        .page-hero-content p {
-            font-size: 1.2rem;
-            color: var(--text-muted);
-            letter-spacing: 2px;
-            text-transform: uppercase;
+      @media (min-width: 769px) {
+        .col-action-mobile {
+          display: none !important;
         }
+        .col-action-desktop {
+          display: table-cell !important;
+        }
+      }
 
-        section {
-            padding: 100px 20px;
-            max-width: 1200px;
-            margin: 0 auto;
+      @media (max-width: 768px) {
+        .col-action-desktop {
+          display: none !important;
         }
-
-        .section-title {
-            text-align: center;
-            font-family: var(--font-heading);
-            font-size: 2.8rem;
-            margin-bottom: 50px;
-            color: var(--accent-gold);
+        .col-action-mobile {
+          display: table-cell !important;
         }
-
-        .calendar-table {
-            width: 100%;
-            border-collapse: collapse;
-            background-color: var(--bg-card);
-            border-radius: 12px;
-            overflow: hidden;
-            border: 1px solid rgba(255,255,255,0.05);
-        }
-
-        .table-wrapper {
-            overflow-x: auto;
-            -webkit-overflow-scrolling: touch;
-        }
-
-        .table-wrapper::-webkit-scrollbar {
-            height: 6px;
-        }
-        .table-wrapper::-webkit-scrollbar-thumb {
-            background: var(--accent-gold);
-            border-radius: 3px;
-        }
-
-        .calendar-table thead {
-            background-color: rgba(229, 169, 59, 0.1);
-        }
-
-        .calendar-table th {
-            padding: 20px 15px;
-            text-align: left;
-            font-weight: 600;
-            color: var(--accent-gold);
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            font-size: 0.85rem;
-            border-bottom: 1px solid rgba(255,255,255,0.05);
-        }
-
+        .calendar-table th,
         .calendar-table td {
-            padding: 20px 15px;
-            border-bottom: 1px solid rgba(255,255,255,0.03);
-            vertical-align: middle;
+          padding: 10px 8px;
+          font-size: 0.8rem;
         }
-
-        .calendar-table tbody tr:last-child td {
-            border-bottom: none;
-        }
-
-        .calendar-table tbody tr:hover {
-            background-color: rgba(229, 169, 59, 0.03);
-        }
-
         .ride-date {
-            font-weight: 700;
-            color: var(--accent-gold);
-            font-size: 0.95rem;
-            white-space: nowrap;
+          font-size: 0.75rem;
         }
-
         .ride-days {
-            color: var(--text-muted);
-            font-size: 0.9rem;
+          font-size: 0.7rem;
         }
-
         .ride-title {
-            font-weight: 700;
-            color: var(--text-light);
-            font-size: 1.1rem;
-            margin-bottom: 5px;
+          font-size: 0.85rem;
         }
-
         .ride-status {
-            display: inline-block;
-            padding: 4px 10px;
-            border-radius: 4px;
-            font-size: 0.75rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
+          font-size: 0.65rem;
+          padding: 2px 6px;
         }
-
-        .ride-status.open {
-            background-color: rgba(40, 167, 69, 0.2);
-            color: #28a745;
-        }
-
-        .ride-status.prebook {
-            background-color: rgba(255, 193, 7, 0.2);
-            color: #ffc107;
-        }
-
-        .ride-status.completed {
-            background-color: rgba(108, 117, 125, 0.2);
-            color: #6c757d;
-        }
-
         .ride-duration {
-            color: var(--text-muted);
-            font-size: 0.9rem;
+          font-size: 0.75rem;
         }
-
         .ride-location {
-            color: var(--text-muted);
-            font-size: 0.9rem;
+          font-size: 0.75rem;
         }
-
         .ride-perks {
-            color: var(--text-muted);
-            font-size: 0.85rem;
+          font-size: 0.7rem;
         }
-
         .btn-secondary {
-            display: inline-block;
-            background-color: transparent;
-            color: var(--accent-gold);
-            text-decoration: none;
-            padding: 10px 20px;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            border: 1px solid var(--accent-gold);
-            border-radius: 4px;
-            transition: background 0.3s, color 0.3s;
-            font-size: 0.85rem;
+          padding: 6px 10px;
+          font-size: 0.7rem;
         }
-        .btn-secondary:hover {
-            background-color: var(--accent-gold);
-            color: var(--bg-dark);
-        }
+      }
 
-        .section-divider {
-            margin: 20px 0 10px;
-            border-top: 1px solid rgba(255,255,255,0.05);
+      @media (max-width: 375px) {
+        .page-hero {
+          height: 50vh;
+          min-height: 350px;
         }
-
-        .calendar-cta {
-            text-align: center;
-            margin-top: 60px;
-            padding: 40px;
-            background-color: var(--bg-card);
-            border-radius: 12px;
-            border: 1px solid rgba(255,255,255,0.05);
+        .page-hero-content h1 {
+          font-size: 2rem;
         }
-
-        .calendar-cta h2 {
-            font-family: var(--font-heading);
-            font-size: 2rem;
-            margin-bottom: 15px;
-            color: var(--text-light);
+        .section-title {
+          font-size: 2rem;
         }
-
-        .calendar-cta p {
-            color: var(--text-muted);
-            margin-bottom: 30px;
-            max-width: 600px;
-            margin-left: auto;
-            margin-right: auto;
+        .calendar-table th,
+        .calendar-table td {
+          padding: 6px 4px;
+          font-size: 0.7rem;
         }
-
-        footer {
-            background-color: #0b0b0c;
-            text-align: center;
-            padding: 40px 20px;
-            border-top: 1px solid rgba(255, 255, 255, 0.05);
-            font-size: 0.9rem;
-            color: var(--text-muted);
+        .ride-date {
+          font-size: 0.65rem;
         }
-        footer p span { color: var(--accent-gold); }
-
-        @media (max-width: 900px) {
-            .hamburger { display: flex; }
-            .nav-menu {
-                position: fixed;
-                top: 80px;
-                left: -100%;
-                flex-direction: column;
-                background-color: var(--bg-dark);
-                width: 100%;
-                height: calc(100vh - 80px);
-                text-align: center;
-                transition: 0.3s;
-                gap: 40px;
-                padding-top: 50px;
-                border-top: 1px solid rgba(255, 255, 255, 0.05);
-            }
-            .nav-menu.active { left: 0; }
-            .page-hero-content h1 { font-size: 2.5rem; }
-            .hamburger.active span:nth-child(1) { transform: translateY(9px) rotate(45deg); }
-            .hamburger.active span:nth-child(2) { opacity: 0; }
-            .hamburger.active span:nth-child(3) { transform: translateY(-9px) rotate(-45deg); }
+        .ride-days {
+          font-size: 0.6rem;
         }
-
-        @media (min-width: 769px) {
-            .col-action-mobile { display: none !important; }
-            .col-action-desktop { display: table-cell !important; }
+        .ride-title {
+          font-size: 0.75rem;
         }
-
-        @media (max-width: 768px) {
-            .col-action-desktop { display: none !important; }
-            .col-action-mobile { display: table-cell !important; }
-            .calendar-table th,
-            .calendar-table td {
-                padding: 10px 8px;
-                font-size: 0.8rem;
-            }
-            .ride-date { font-size: 0.75rem; }
-            .ride-days { font-size: 0.7rem; }
-            .ride-title { font-size: 0.85rem; }
-            .ride-status { font-size: 0.65rem; padding: 2px 6px; }
-            .ride-duration { font-size: 0.75rem; }
-            .ride-location { font-size: 0.75rem; }
-            .ride-perks { font-size: 0.7rem; }
-            .btn-secondary { padding: 6px 10px; font-size: 0.7rem; }
+        .ride-status {
+          font-size: 0.55rem;
+          padding: 1px 4px;
         }
-
-        @media (max-width: 375px) {
-            .page-hero { height: 50vh; min-height: 350px; }
-            .page-hero-content h1 { font-size: 2rem; }
-            .section-title { font-size: 2rem; }
-            .calendar-table th,
-            .calendar-table td {
-                padding: 6px 4px;
-                font-size: 0.7rem;
-            }
-            .ride-date { font-size: 0.65rem; }
-            .ride-days { font-size: 0.6rem; }
-            .ride-title { font-size: 0.75rem; }
-            .ride-status { font-size: 0.55rem; padding: 1px 4px; }
-            .ride-duration { font-size: 0.65rem; }
-            .ride-location { font-size: 0.65rem; }
-            .ride-perks { font-size: 0.6rem; }
-            .btn-secondary { padding: 4px 8px; font-size: 0.6rem; }
+        .ride-duration {
+          font-size: 0.65rem;
         }
+        .ride-location {
+          font-size: 0.65rem;
+        }
+        .ride-perks {
+          font-size: 0.6rem;
+        }
+        .btn-secondary {
+          padding: 4px 8px;
+          font-size: 0.6rem;
+        }
+      }
     </style>
-</head>
-<body>
-
+  </head>
+  <body>
     <!-- Header & Navigation -->
     <header>
-        <nav class="nav-container">
-            <a href="landing.html" class="logo">Ghumakkad co.</a>
-            <div class="hamburger" id="hamburger-btn">
-                <span></span><span></span><span></span>
-            </div>
-            <ul class="nav-menu" id="nav-menu-list">
-                <li><a href="landing.html#about">About</a></li>
-                <li><a href="landing.html#past-rides">Past Rides</a></li>
-                <li><a href="calendar.html" class="active">Calendar</a></li>
-                <li><a href="landing.html#contact">Contact</a></li>
-                <li><a href="landing.html#join" class="cta-btn">Join Club</a></li>
-            </ul>
-        </nav>
+      <nav class="nav-container">
+        <a href="landing.html" class="logo">Ghumakkad co.</a>
+        <div class="hamburger" id="hamburger-btn">
+          <span></span><span></span><span></span>
+        </div>
+        <ul class="nav-menu" id="nav-menu-list">
+          <li><a href="landing.html#about">About</a></li>
+          <li><a href="landing.html#past-rides">Past Rides</a></li>
+          <li><a href="calendar.html" class="active">Calendar</a></li>
+          <li><a href="landing.html#contact">Contact</a></li>
+          <li><a href="landing.html#join" class="cta-btn">Join Club</a></li>
+        </ul>
+      </nav>
     </header>
 
     <!-- Page Hero -->
     <section class="page-hero" id="home">
-        <div class="page-hero-content">
-            <h1>Ride Calendar</h1>
-            <p>Upcoming Expeditions & Events</p>
-        </div>
+      <div class="page-hero-content">
+        <h1>Ride Calendar</h1>
+        <p>Upcoming Expeditions & Events</p>
+      </div>
     </section>
 
     <!-- Calendar Table -->
     <section id="calendar">
-        <h2 class="section-title">Upcoming Rides</h2>
-        
-        <div class="table-wrapper">
-            <table class="calendar-table" id="upcoming-table">
-            <thead>
-                <tr>
-                    <th class="col-date">Date</th>
-                    <th class="col-days">Days</th>
-                    <th class="col-ride">Ride</th>
-                    <th class="col-action col-action-mobile">Action</th>
-                    <th class="col-duration">Duration</th>
-                    <th class="col-location">Location</th>
-                    <th class="col-perks">Perks</th>
-                    <th class="col-action col-action-desktop">Action</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr data-date="2026-12-20">
-                    <td data-label="Date"><span class="ride-date">20 Dec 2026</span><br><span class="ride-days">Sunday</span></td>
-                    <td data-label="Days"><span class="ride-days">1 Day</span></td>
-                    <td data-label="Ride">
-                        <div class="ride-title">Heritage Sunday Ride &amp; Alapon Meetup</div>
-                        <span class="ride-status open">Open</span>
-                    </td>
-                    <td data-label="Action" class="col-action col-action-mobile"><a href="https://forms.gle/your-google-form-id" target="_blank" class="btn-secondary">Join</a></td>
-                    <td data-label="Duration"><span class="ride-duration">Full Day</span></td>
-                    <td data-label="Location"><span class="ride-location">📍 Kolkata</span></td>
-                    <td data-label="Perks"><span class="ride-perks">Alapon Event by JajaborBangali</span></td>
-                    <td data-label="Action" class="col-action col-action-desktop"><a href="https://forms.gle/your-google-form-id" target="_blank" class="btn-secondary">Join</a></td>
-                </tr>
-                <tr data-date="2027-01-15">
-                    <td data-label="Date"><span class="ride-date">Jan 15–17, 2027</span><br><span class="ride-days">Fri–Sun</span></td>
-                    <td data-label="Days"><span class="ride-days">3 Days</span></td>
-                    <td data-label="Ride">
-                        <div class="ride-title">Rishop Expedition</div>
-                        <span class="ride-status prebook">Pre-Book</span>
-                    </td>
-                    <td data-label="Action" class="col-action col-action-mobile"><a href="https://forms.gle/your-google-form-id" target="_blank" class="btn-secondary">Pre-Book</a></td>
-                    <td data-label="Duration"><span class="ride-duration">3D / 2N</span></td>
-                    <td data-label="Location"><span class="ride-location">📍 Rishop, West Bengal</span></td>
-                    <td data-label="Perks"><span class="ride-perks">Homestay stay, mountain views</span></td>
-                    <td data-label="Action" class="col-action col-action-desktop"><a href="https://forms.gle/your-google-form-id" target="_blank" class="btn-secondary">Pre-Book</a></td>
-                </tr>
-            </tbody>
-        </table>
-        </div>
+      <h2 class="section-title">Upcoming Rides</h2>
 
-        <div class="calendar-cta">
-            <h2>Want to Ride With Us?</h2>
-            <p>Pick a ride from the calendar above and click the <strong>Join</strong> or <strong>Pre-Book</strong> button to fill out our Google Form with details like cost, food options, and itinerary (stay details shared privately). Our crew will reach out with all the details — routes, gear checklist, and orientation call.</p>
-            <a href="https://forms.gle/your-google-form-id" target="_blank" class="btn-primary">Join Ghumakkad co.</a>
-        </div>
+      <div class="table-wrapper">
+        <table class="calendar-table" id="upcoming-table">
+          <thead>
+            <tr>
+              <th class="col-date">Date</th>
+              <th class="col-days">Days</th>
+              <th class="col-ride">Ride</th>
+              <th class="col-action col-action-mobile">Action</th>
+              <th class="col-duration">Duration</th>
+              <th class="col-location">Location</th>
+              <th class="col-perks">Perks</th>
+              <th class="col-action col-action-desktop">Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-date="2026-12-20">
+              <td data-label="Date">
+                <span class="ride-date">20 Dec 2026</span><br /><span
+                  class="ride-days"
+                  >Sunday</span
+                >
+              </td>
+              <td data-label="Days"><span class="ride-days">1 Day</span></td>
+              <td data-label="Ride">
+                <div class="ride-title">
+                  Heritage Sunday Ride &amp; Alapon Meetup
+                </div>
+                <span class="ride-status open">Open</span>
+              </td>
+              <td data-label="Action" class="col-action col-action-mobile">
+                <a
+                  href="https://forms.gle/your-google-form-id"
+                  target="_blank"
+                  class="btn-secondary"
+                  >Join</a
+                >
+              </td>
+              <td data-label="Duration">
+                <span class="ride-duration">Full Day</span>
+              </td>
+              <td data-label="Location">
+                <span class="ride-location">📍 Kolkata</span>
+              </td>
+              <td data-label="Perks">
+                <span class="ride-perks">Alapon Event by JajaborBangali</span>
+              </td>
+              <td data-label="Action" class="col-action col-action-desktop">
+                <a
+                  href="https://forms.gle/your-google-form-id"
+                  target="_blank"
+                  class="btn-secondary"
+                  >Join</a
+                >
+              </td>
+            </tr>
+            <tr data-date="2027-01-15">
+              <td data-label="Date">
+                <span class="ride-date">Jan 15–17, 2027</span><br /><span
+                  class="ride-days"
+                  >Fri–Sun</span
+                >
+              </td>
+              <td data-label="Days"><span class="ride-days">3 Days</span></td>
+              <td data-label="Ride">
+                <div class="ride-title">Rishop Expedition</div>
+                <span class="ride-status prebook">Pre-Book</span>
+              </td>
+              <td data-label="Action" class="col-action col-action-mobile">
+                <a
+                  href="https://forms.gle/your-google-form-id"
+                  target="_blank"
+                  class="btn-secondary"
+                  >Pre-Book</a
+                >
+              </td>
+              <td data-label="Duration">
+                <span class="ride-duration">3D / 2N</span>
+              </td>
+              <td data-label="Location">
+                <span class="ride-location">📍 Rishop, West Bengal</span>
+              </td>
+              <td data-label="Perks">
+                <span class="ride-perks">Homestay stay, mountain views</span>
+              </td>
+              <td data-label="Action" class="col-action col-action-desktop">
+                <a
+                  href="https://forms.gle/your-google-form-id"
+                  target="_blank"
+                  class="btn-secondary"
+                  >Pre-Book</a
+                >
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="calendar-cta">
+        <h2>Want to Ride With Us?</h2>
+        <p>
+          Pick a ride from the calendar above and click the
+          <strong>Join</strong> or <strong>Pre-Book</strong> button to fill out
+          our Google Form with details like cost, food options, and itinerary
+          (stay details shared privately). Our crew will reach out with all the
+          details — routes, gear checklist, and orientation call.
+        </p>
+        <a
+          href="https://forms.gle/your-google-form-id"
+          target="_blank"
+          class="btn-primary"
+          >Join Ghumakkad co.</a
+        >
+      </div>
     </section>
 
     <div class="section-divider"></div>
 
     <!-- Past Rides -->
     <section id="past-rides">
-        <h2 class="section-title">Past Rides</h2>
-        
-        <div class="table-wrapper">
-            <table class="calendar-table" id="past-table">
-            <thead>
-                <tr>
-                    <th class="col-date">Date</th>
-                    <th class="col-days">Days</th>
-                    <th class="col-ride">Ride</th>
-                    <th class="col-action col-action-mobile">Action</th>
-                    <th class="col-duration">Duration</th>
-                    <th class="col-location">Location</th>
-                    <th class="col-perks">Perks</th>
-                    <th class="col-action col-action-desktop">Action</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr data-date="2026-05-15">
-                    <td data-label="Date"><span class="ride-date">May 2026</span><br><span class="ride-days">Weekend</span></td>
-                    <td data-label="Days"><span class="ride-days">2 Days</span></td>
-                    <td data-label="Ride">
-                        <div class="ride-title">Bibhutibhushan Sanctuary</div>
-                        <span class="ride-status completed">Completed</span>
-                    </td>
-                    <td data-label="Action" class="col-action col-action-mobile"><span class="ride-status completed">Done</span></td>
-                    <td data-label="Duration"><span class="ride-duration">2D / 1N</span></td>
-                    <td data-label="Location"><span class="ride-location">📍 Parmadan</span></td>
-                    <td data-label="Perks"><span class="ride-perks">Wildlife sanctuary</span></td>
-                    <td data-label="Action" class="col-action col-action-desktop"><span class="ride-status completed">Done</span></td>
-                </tr>
-                <tr data-date="2026-06-15">
-                    <td data-label="Date"><span class="ride-date">Jun 2026</span><br><span class="ride-days">Sunday</span></td>
-                    <td data-label="Days"><span class="ride-days">1 Day</span></td>
-                    <td data-label="Ride">
-                        <div class="ride-title">Taki Sunrise Ride</div>
-                        <span class="ride-status completed">Completed</span>
-                    </td>
-                    <td data-label="Action" class="col-action col-action-mobile"><span class="ride-status completed">Done</span></td>
-                    <td data-label="Duration"><span class="ride-duration">Morning</span></td>
-                    <td data-label="Location"><span class="ride-location">📍 Taki</span></td>
-                    <td data-label="Perks"><span class="ride-perks">Sunrise breakfast</span></td>
-                    <td data-label="Action" class="col-action col-action-desktop"><span class="ride-status completed">Done</span></td>
-                </tr>
-                <tr data-date="2026-07-15">
-                    <td data-label="Date"><span class="ride-date">Jul 2026</span><br><span class="ride-days">Weekend</span></td>
-                    <td data-label="Days"><span class="ride-days">2 Days</span></td>
-                    <td data-label="Ride">
-                        <div class="ride-title">Pathra Village</div>
-                        <span class="ride-status completed">Completed</span>
-                    </td>
-                    <td data-label="Action" class="col-action col-action-mobile"><span class="ride-status completed">Done</span></td>
-                    <td data-label="Duration"><span class="ride-duration">2D / 1N</span></td>
-                    <td data-label="Location"><span class="ride-location">📍 Pathra</span></td>
-                    <td data-label="Perks"><span class="ride-perks">Terracotta temples</span></td>
-                    <td data-label="Action" class="col-action col-action-desktop"><span class="ride-status completed">Done</span></td>
-                </tr>
-                <tr data-date="2026-08-15">
-                    <td data-label="Date"><span class="ride-date">Aug 2026</span><br><span class="ride-days">Sunday</span></td>
-                    <td data-label="Days"><span class="ride-days">1 Day</span></td>
-                    <td data-label="Ride">
-                        <div class="ride-title">Independence Day Ride</div>
-                        <span class="ride-status completed">Completed</span>
-                    </td>
-                    <td data-label="Action" class="col-action col-action-mobile"><span class="ride-status completed">Done</span></td>
-                    <td data-label="Duration"><span class="ride-duration">Full Day</span></td>
-                    <td data-label="Location"><span class="ride-location">📍 Highway</span></td>
-                    <td data-label="Perks"><span class="ride-perks">Breakfast ride</span></td>
-                    <td data-label="Action" class="col-action col-action-desktop"><span class="ride-status completed">Done</span></td>
-                </tr>
-                <tr data-date="2026-10-19">
-                    <td data-label="Date"><span class="ride-date">Oct 19–25, 2026</span><br><span class="ride-days">Mon–Sun</span></td>
-                    <td data-label="Days"><span class="ride-days">7 Days</span></td>
-                    <td data-label="Ride">
-                        <div class="ride-title">Vizag Expedition</div>
-                        <span class="ride-status completed">Completed</span>
-                    </td>
-                    <td data-label="Action" class="col-action col-action-mobile"><span class="ride-status completed">Done</span></td>
-                    <td data-label="Duration"><span class="ride-duration">7D / 6N</span></td>
-                    <td data-label="Location"><span class="ride-location">📍 Visakhapatnam</span></td>
-                    <td data-label="Perks"><span class="ride-perks">Coastal highways</span></td>
-                    <td data-label="Action" class="col-action col-action-desktop"><span class="ride-status completed">Done</span></td>
-                </tr>
-                <tr data-date="2026-11-15">
-                    <td data-label="Date"><span class="ride-date">Nov 2026</span><br><span class="ride-days">Sunday</span></td>
-                    <td data-label="Days"><span class="ride-days">1 Day</span></td>
-                    <td data-label="Ride">
-                        <div class="ride-title">Mayapur ISKCON Ride</div>
-                        <span class="ride-status completed">Completed</span>
-                    </td>
-                    <td data-label="Action" class="col-action col-action-mobile"><span class="ride-status completed">Done</span></td>
-                    <td data-label="Duration"><span class="ride-duration">Full Day</span></td>
-                    <td data-label="Location"><span class="ride-location">📍 Mayapur</span></td>
-                    <td data-label="Perks"><span class="ride-perks">Spiritual retreat</span></td>
-                    <td data-label="Action" class="col-action col-action-desktop"><span class="ride-status completed">Done</span></td>
-                </tr>
-            </tbody>
+      <h2 class="section-title">Past Rides</h2>
+
+      <div class="table-wrapper">
+        <table class="calendar-table" id="past-table">
+          <thead>
+            <tr>
+              <th class="col-date">Date</th>
+              <th class="col-days">Days</th>
+              <th class="col-ride">Ride</th>
+              <th class="col-action col-action-mobile">Action</th>
+              <th class="col-duration">Duration</th>
+              <th class="col-location">Location</th>
+              <th class="col-perks">Perks</th>
+              <th class="col-action col-action-desktop">Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-date="2026-05-15">
+              <td data-label="Date">
+                <span class="ride-date">May 2026</span><br /><span
+                  class="ride-days"
+                  >Weekend</span
+                >
+              </td>
+              <td data-label="Days"><span class="ride-days">2 Days</span></td>
+              <td data-label="Ride">
+                <div class="ride-title">Bibhutibhushan Sanctuary</div>
+                <span class="ride-status completed">Completed</span>
+              </td>
+              <td data-label="Action" class="col-action col-action-mobile">
+                <span class="ride-status completed">Done</span>
+              </td>
+              <td data-label="Duration">
+                <span class="ride-duration">2D / 1N</span>
+              </td>
+              <td data-label="Location">
+                <span class="ride-location">📍 Parmadan</span>
+              </td>
+              <td data-label="Perks">
+                <span class="ride-perks">Wildlife sanctuary</span>
+              </td>
+              <td data-label="Action" class="col-action col-action-desktop">
+                <span class="ride-status completed">Done</span>
+              </td>
+            </tr>
+            <tr data-date="2026-06-15">
+              <td data-label="Date">
+                <span class="ride-date">Jun 2026</span><br /><span
+                  class="ride-days"
+                  >Sunday</span
+                >
+              </td>
+              <td data-label="Days"><span class="ride-days">1 Day</span></td>
+              <td data-label="Ride">
+                <div class="ride-title">Taki Sunrise Ride</div>
+                <span class="ride-status completed">Completed</span>
+              </td>
+              <td data-label="Action" class="col-action col-action-mobile">
+                <span class="ride-status completed">Done</span>
+              </td>
+              <td data-label="Duration">
+                <span class="ride-duration">Morning</span>
+              </td>
+              <td data-label="Location">
+                <span class="ride-location">📍 Taki</span>
+              </td>
+              <td data-label="Perks">
+                <span class="ride-perks">Sunrise breakfast</span>
+              </td>
+              <td data-label="Action" class="col-action col-action-desktop">
+                <span class="ride-status completed">Done</span>
+              </td>
+            </tr>
+            <tr data-date="2026-07-15">
+              <td data-label="Date">
+                <span class="ride-date">Jul 2026</span><br /><span
+                  class="ride-days"
+                  >Weekend</span
+                >
+              </td>
+              <td data-label="Days"><span class="ride-days">2 Days</span></td>
+              <td data-label="Ride">
+                <div class="ride-title">Pathra Village</div>
+                <span class="ride-status completed">Completed</span>
+              </td>
+              <td data-label="Action" class="col-action col-action-mobile">
+                <span class="ride-status completed">Done</span>
+              </td>
+              <td data-label="Duration">
+                <span class="ride-duration">2D / 1N</span>
+              </td>
+              <td data-label="Location">
+                <span class="ride-location">📍 Pathra</span>
+              </td>
+              <td data-label="Perks">
+                <span class="ride-perks">Terracotta temples</span>
+              </td>
+              <td data-label="Action" class="col-action col-action-desktop">
+                <span class="ride-status completed">Done</span>
+              </td>
+            </tr>
+            <tr data-date="2026-08-15">
+              <td data-label="Date">
+                <span class="ride-date">Aug 2026</span><br /><span
+                  class="ride-days"
+                  >Sunday</span
+                >
+              </td>
+              <td data-label="Days"><span class="ride-days">1 Day</span></td>
+              <td data-label="Ride">
+                <div class="ride-title">Independence Day Ride</div>
+                <span class="ride-status completed">Completed</span>
+              </td>
+              <td data-label="Action" class="col-action col-action-mobile">
+                <span class="ride-status completed">Done</span>
+              </td>
+              <td data-label="Duration">
+                <span class="ride-duration">Full Day</span>
+              </td>
+              <td data-label="Location">
+                <span class="ride-location">📍 Highway</span>
+              </td>
+              <td data-label="Perks">
+                <span class="ride-perks">Breakfast ride</span>
+              </td>
+              <td data-label="Action" class="col-action col-action-desktop">
+                <span class="ride-status completed">Done</span>
+              </td>
+            </tr>
+            <tr data-date="2026-10-19">
+              <td data-label="Date">
+                <span class="ride-date">Oct 19–25, 2026</span><br /><span
+                  class="ride-days"
+                  >Mon–Sun</span
+                >
+              </td>
+              <td data-label="Days"><span class="ride-days">7 Days</span></td>
+              <td data-label="Ride">
+                <div class="ride-title">Vizag Expedition</div>
+                <span class="ride-status completed">Completed</span>
+              </td>
+              <td data-label="Action" class="col-action col-action-mobile">
+                <span class="ride-status completed">Done</span>
+              </td>
+              <td data-label="Duration">
+                <span class="ride-duration">7D / 6N</span>
+              </td>
+              <td data-label="Location">
+                <span class="ride-location">📍 Visakhapatnam</span>
+              </td>
+              <td data-label="Perks">
+                <span class="ride-perks">Coastal highways</span>
+              </td>
+              <td data-label="Action" class="col-action col-action-desktop">
+                <span class="ride-status completed">Done</span>
+              </td>
+            </tr>
+            <tr data-date="2026-11-15">
+              <td data-label="Date">
+                <span class="ride-date">Nov 2026</span><br /><span
+                  class="ride-days"
+                  >Sunday</span
+                >
+              </td>
+              <td data-label="Days"><span class="ride-days">1 Day</span></td>
+              <td data-label="Ride">
+                <div class="ride-title">Mayapur ISKCON Ride</div>
+                <span class="ride-status completed">Completed</span>
+              </td>
+              <td data-label="Action" class="col-action col-action-mobile">
+                <span class="ride-status completed">Done</span>
+              </td>
+              <td data-label="Duration">
+                <span class="ride-duration">Full Day</span>
+              </td>
+              <td data-label="Location">
+                <span class="ride-location">📍 Mayapur</span>
+              </td>
+              <td data-label="Perks">
+                <span class="ride-perks">Spiritual retreat</span>
+              </td>
+              <td data-label="Action" class="col-action col-action-desktop">
+                <span class="ride-status completed">Done</span>
+              </td>
+            </tr>
+          </tbody>
         </table>
-        </div>
+      </div>
     </section>
 
     <!-- Footer -->
     <footer>
-        <p>&copy; 2026 <span>Ghumakkad co.</span> Kolkata. Ride safe, ride long.</p>
+      <p>
+        &copy; 2026 <span>Ghumakkad co.</span> Kolkata. Ride safe, ride long.
+      </p>
     </footer>
 
     <script>
-        const hamburgerBtn = document.getElementById('hamburger-btn');
-        const navMenuList = document.getElementById('nav-menu-list');
+      const hamburgerBtn = document.getElementById("hamburger-btn");
+      const navMenuList = document.getElementById("nav-menu-list");
 
-        hamburgerBtn.addEventListener('click', () => {
-            hamburgerBtn.classList.toggle('active');
-            navMenuList.classList.toggle('active');
+      hamburgerBtn.addEventListener("click", () => {
+        hamburgerBtn.classList.toggle("active");
+        navMenuList.classList.toggle("active");
+      });
+
+      document.querySelectorAll(".nav-menu a").forEach((link) => {
+        link.addEventListener("click", () => {
+          hamburgerBtn.classList.remove("active");
+          navMenuList.classList.remove("active");
+        });
+      });
+
+      // Automatic date-based ride categorization
+      (function () {
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+
+        const upcomingTable = document.getElementById("upcoming-table");
+        const pastTable = document.getElementById("past-table");
+        const upcomingTbody = upcomingTable.querySelector("tbody");
+        const pastTbody = pastTable.querySelector("tbody");
+
+        // Collect all rows from both tables
+        const allRows = [];
+        upcomingTbody.querySelectorAll("tr[data-date]").forEach((row) => {
+          allRows.push({ row: row.cloneNode(true), table: "upcoming" });
+        });
+        pastTbody.querySelectorAll("tr[data-date]").forEach((row) => {
+          allRows.push({ row: row.cloneNode(true), table: "past" });
         });
 
-        document.querySelectorAll('.nav-menu a').forEach(link => {
-            link.addEventListener('click', () => {
-                hamburgerBtn.classList.remove('active');
-                navMenuList.classList.remove('active');
-            });
+        // Clear both tables
+        upcomingTbody.innerHTML = "";
+        pastTbody.innerHTML = "";
+
+        // Sort and distribute based on date
+        allRows.forEach(({ row }) => {
+          const dateStr = row.getAttribute("data-date");
+          const rideDate = new Date(dateStr + "T00:00:00");
+
+          // Create action cell content based on table type
+          const actionMobile = row.querySelector(".col-action-mobile");
+          const actionDesktop = row.querySelector(".col-action-desktop");
+
+          if (rideDate < today) {
+            // Past ride
+            row.querySelector(".ride-status").className =
+              "ride-status completed";
+            row.querySelector(".ride-status").textContent = "Completed";
+
+            // Update action cells to show "Done"
+            if (actionMobile)
+              actionMobile.innerHTML =
+                '<span class="ride-status completed">Done</span>';
+            if (actionDesktop)
+              actionDesktop.innerHTML =
+                '<span class="ride-status completed">Done</span>';
+
+            pastTbody.appendChild(row);
+          } else {
+            // Upcoming ride
+            upcomingTbody.appendChild(row);
+          }
         });
 
-        // Automatic date-based ride categorization
-        (function() {
-            const today = new Date();
-            today.setHours(0, 0, 0, 0);
+        // Check if tables are empty and show/hide sections
+        const upcomingSection = document.getElementById("calendar");
+        const pastSection = document.getElementById("past-rides");
 
-            const upcomingTable = document.getElementById('upcoming-table');
-            const pastTable = document.getElementById('past-table');
-            const upcomingTbody = upcomingTable.querySelector('tbody');
-            const pastTbody = pastTable.querySelector('tbody');
-
-            // Collect all rows from both tables
-            const allRows = [];
-            upcomingTbody.querySelectorAll('tr[data-date]').forEach(row => {
-                allRows.push({ row: row.cloneNode(true), table: 'upcoming' });
-            });
-            pastTbody.querySelectorAll('tr[data-date]').forEach(row => {
-                allRows.push({ row: row.cloneNode(true), table: 'past' });
-            });
-
-            // Clear both tables
-            upcomingTbody.innerHTML = '';
-            pastTbody.innerHTML = '';
-
-            // Sort and distribute based on date
-            allRows.forEach(({ row }) => {
-                const dateStr = row.getAttribute('data-date');
-                const rideDate = new Date(dateStr + 'T00:00:00');
-                
-                // Create action cell content based on table type
-                const actionMobile = row.querySelector('.col-action-mobile');
-                const actionDesktop = row.querySelector('.col-action-desktop');
-                
-                if (rideDate < today) {
-                    // Past ride
-                    row.querySelector('.ride-status').className = 'ride-status completed';
-                    row.querySelector('.ride-status').textContent = 'Completed';
-                    
-                    // Update action cells to show "Done"
-                    if (actionMobile) actionMobile.innerHTML = '<span class="ride-status completed">Done</span>';
-                    if (actionDesktop) actionDesktop.innerHTML = '<span class="ride-status completed">Done</span>';
-                    
-                    pastTbody.appendChild(row);
-                } else {
-                    // Upcoming ride
-                    upcomingTbody.appendChild(row);
-                }
-            });
-
-            // Check if tables are empty and show/hide sections
-            const upcomingSection = document.getElementById('calendar');
-            const pastSection = document.getElementById('past-rides');
-            
-            if (upcomingTbody.children.length === 0) {
-                upcomingSection.style.display = 'none';
-            }
-            if (pastTbody.children.length === 0) {
-                pastSection.style.display = 'none';
-            }
-        })();
+        if (upcomingTbody.children.length === 0) {
+          upcomingSection.style.display = "none";
+        }
+        if (pastTbody.children.length === 0) {
+          pastSection.style.display = "none";
+        }
+      })();
     </script>
-
-</body>
+  </body>
 </html>
