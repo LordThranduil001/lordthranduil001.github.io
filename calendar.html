@@ -255,6 +255,24 @@
         color: #6c757d;
       }
 
+      .flash-text {
+        color: #ff4444;
+        font-weight: bold;
+        animation: flash 1s infinite alternate;
+        display: block;
+        font-size: 0.8rem;
+        margin-top: 5px;
+      }
+
+      @keyframes flash {
+        from {
+          opacity: 1;
+        }
+        to {
+          opacity: 0.3;
+        }
+      }
+
       .ride-duration {
         color: var(--text-muted);
         font-size: 0.9rem;
@@ -569,6 +587,7 @@
               <td data-label="Ride">
                 <div class="ride-title">Rishop Expedition</div>
                 <span class="ride-status prebook">Pre-Book</span>
+                <span class="flash-text">1 slot left</span>
               </td>
               <td data-label="Action" class="col-action col-action-mobile">
                 <a
@@ -609,12 +628,7 @@
                 <span class="ride-status">Scheduled</span>
               </td>
               <td data-label="Action" class="col-action col-action-mobile">
-                <a
-                  href="https://forms.gle/your-google-form-id"
-                  target="_blank"
-                  class="btn-secondary"
-                  >Join</a
-                >
+                <span class="btn-secondary" style="opacity: 0.7; cursor: default;">Coming Soon</span>
               </td>
               <td data-label="Duration">
                 <span class="ride-duration">Morning</span>
@@ -626,12 +640,7 @@
                 <span class="ride-perks">Breakfast & camaraderie</span>
               </td>
               <td data-label="Action" class="col-action col-action-desktop">
-                <a
-                  href="https://forms.gle/your-google-form-id"
-                  target="_blank"
-                  class="btn-secondary"
-                  >Join</a
-                >
+                <span class="btn-secondary" style="opacity: 0.7; cursor: default;">Coming Soon</span>
               </td>
             </tr>
             <tr data-date="2027-02-21">
@@ -647,12 +656,7 @@
                 <span class="ride-status">Scheduled</span>
               </td>
               <td data-label="Action" class="col-action col-action-mobile">
-                <a
-                  href="https://forms.gle/your-google-form-id"
-                  target="_blank"
-                  class="btn-secondary"
-                  >Join</a
-                >
+                <span class="btn-secondary" style="opacity: 0.7; cursor: default;">Coming Soon</span>
               </td>
               <td data-label="Duration">
                 <span class="ride-duration">Morning</span>
@@ -664,12 +668,7 @@
                 <span class="ride-perks">Breakfast & camaraderie</span>
               </td>
               <td data-label="Action" class="col-action col-action-desktop">
-                <a
-                  href="https://forms.gle/your-google-form-id"
-                  target="_blank"
-                  class="btn-secondary"
-                  >Join</a
-                >
+                <span class="btn-secondary" style="opacity: 0.7; cursor: default;">Coming Soon</span>
               </td>
             </tr>
           </tbody>
