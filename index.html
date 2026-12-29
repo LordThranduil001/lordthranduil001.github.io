@@ -1125,12 +1125,12 @@
           }
         } catch (error) {
           alert("Network error. Please check your connection and try again.");
-} finally {
+        } finally {
           submitBtn.value = originalText;
           submitBtn.disabled = false;
         }
       });
-    }
+    
 
     function copyToClipboard(text) {
       navigator.clipboard
