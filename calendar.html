@@ -902,6 +902,13 @@
         hamburgerBtn.classList.toggle("active");
         navMenuList.classList.toggle("active");
       });
+      hamburgerBtn.addEventListener("touchstart", (e) => {
+        e.preventDefault();
+      });
+      hamburgerBtn.addEventListener("touchend", () => {
+        hamburgerBtn.classList.toggle("active");
+        navMenuList.classList.toggle("active");
+      });
 
       document.querySelectorAll(".nav-menu a").forEach((link) => {
         link.addEventListener("click", () => {
