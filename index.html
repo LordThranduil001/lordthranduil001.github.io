@@ -998,10 +998,16 @@
           <div class="contact-item">
             <span>📍</span> Kolkata, West Bengal, India
           </div>
-          <div class="contact-item" onclick="copyToClipboard('ghummakkadco@yahoo.com')">
+          <div
+            class="contact-item"
+            onclick="copyToClipboard('ghummakkadco@yahoo.com')"
+          >
             <span>✉️</span> ghumakkadco@yahoo.com
           </div>
-          <div class="contact-item" onclick="copyToClipboard('+91 96742 47172')">
+          <div
+            class="contact-item"
+            onclick="copyToClipboard('+91 96742 47172')"
+          >
             <span>📞</span> +91 96742 47172
           </div>
           <div class="contact-item">
@@ -1130,17 +1136,17 @@
           submitBtn.disabled = false;
         }
       });
-    
 
-    function copyToClipboard(text) {
-      navigator.clipboard
-        .writeText(text)
-        .then(() => {
-          alert("Copied to clipboard!");
-        })
-        .catch(() => {
-          alert("Failed to copy. Please try again.");
-        });
-    }
+      function copyToClipboard(text) {
+        navigator.clipboard
+          .writeText(text)
+          .then(() => {
+            alert("Copied to clipboard!");
+          })
+          .catch(() => {
+            alert("Failed to copy. Please try again.");
+          });
+      }
+    </script>
   </body>
 </html>
