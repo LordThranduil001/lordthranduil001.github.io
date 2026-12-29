@@ -774,7 +774,13 @@
           >.
         </p>
         <div class="grid">
-          <div class="card" onclick="window.open('https://forms.gle/fHewHGjcBN2fJKDJ6', '_blank')" style="cursor: pointer;">
+          <div
+            class="card"
+            onclick="
+              window.open('https://forms.gle/fHewHGjcBN2fJKDJ6', '_blank')
+            "
+            style="cursor: pointer"
+          >
             <div class="card-img">
               <img
                 src="images/sikkim1.jpg"
@@ -992,11 +998,23 @@
           <div class="contact-item">
             <span>📍</span> Kolkata, West Bengal, India
           </div>
-          <div class="contact-item"><span>✉️</span> ghumakkadco@yahoo.com</div>
-          <div class="contact-item"><span>📞</span> +91 96742 47172</div>
+          <div class="contact-item" onclick="copyToClipboard('ghummakkadco@yahoo.com')">
+            <span>✉️</span> ghumakkadco@yahoo.com
+          </div>
+          <div class="contact-item" onclick="copyToClipboard('+91 96742 47172')">
+            <span>📞</span> +91 96742 47172
+          </div>
           <div class="contact-item">
-            <a href="https://chat.whatsapp.com/FJsTVycqJV4AVK6DuntyyD?s=cl&p=a&iam=2" target="_blank" class="whatsapp-text">
-              <img src="images/whatsapp-logo3.webp" class="contact-logo" alt="WhatsApp" />
+            <a
+              href="https://chat.whatsapp.com/FJsTVycqJV4AVK6DuntyyD?s=cl&p=a&iam=2"
+              target="_blank"
+              class="whatsapp-text"
+            >
+              <img
+                src="images/whatsapp-logo3.webp"
+                class="contact-logo"
+                alt="WhatsApp"
+              />
               WhatsApp Group
             </a>
           </div>
@@ -1005,7 +1023,12 @@
               href="https://www.instagram.com/ghumakkad_co/"
               target="_blank"
               class="instagram-text"
-              ><img src="images/insta-logo1.webp" class="contact-logo" alt="Instagram" /> Instagram - @ghumakkad_co</a
+              ><img
+                src="images/insta-logo1.webp"
+                class="contact-logo"
+                alt="Instagram"
+              />
+              Instagram - @ghumakkad_co</a
             >
           </div>
         </div>
@@ -1095,11 +1118,22 @@
           }
         } catch (error) {
           alert("Network error. Please check your connection and try again.");
-        } finally {
+} finally {
           submitBtn.value = originalText;
           submitBtn.disabled = false;
         }
       });
-    </script>
+    }
+
+    function copyToClipboard(text) {
+      navigator.clipboard
+        .writeText(text)
+        .then(() => {
+          alert("Copied to clipboard!");
+        })
+        .catch(() => {
+          alert("Failed to copy. Please try again.");
+        });
+    }
   </body>
 </html>
